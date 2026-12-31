@@ -1,11 +1,13 @@
 # Merge queue. Add the `queue` label to a PR. Mergify takes up to 5 queued PRs, tests them
-# together on top of master, then squash-merges each one. If the batch fails, it finds the
-# PR that broke it and merges the rest.
+# together on top of the default branch, then squash-merges each one. If the batch fails, it
+# finds the PR that broke it and merges the rest.
 #
 # Opt-in on purpose: a green PR can still be unsafe to merge, for example when it waits for
 # a database migration. `hold` keeps a PR out whatever else it has.
 #
-# Checks required by our GitHub rulesets apply on top of the ones listed here.
+# No check is named here on purpose. A PR waits while any check runs, and any failure keeps
+# it out. A named check that is renamed, removed or skipped would hold every PR, including
+# the one that fixes this file. Checks that must always run belong in the GitHub ruleset.
 merge_queue:
   max_parallel_checks: 1
 
@@ -20,6 +22,11 @@ queue_rules:
       - label != hold
       - -draft
       - -conflict
+      - "#check-failure = 0"
+      - "#check-pending = 0"
+    merge_conditions:
+      - "#check-failure = 0"
+      - "#check-pending = 0"
 
 merge_protections_settings:
   auto_merge_conditions:
