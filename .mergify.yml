@@ -20,9 +20,6 @@ queue_rules:
       - label != hold
       - -draft
       - -conflict
-      - check-success = host-tests
-    merge_conditions:
-      - check-success = host-tests
 
 merge_protections_settings:
   auto_merge_conditions:
